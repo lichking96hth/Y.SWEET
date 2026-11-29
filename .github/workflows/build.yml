@@ -9,9 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip Ysweet.zip and fix permissions
+      - name: Unzip project archive and fix permissions
         run: |
-          unzip -q Ysweet 2.zip
+          unzip -q "*.zip"
           chmod -R u+w .
       - name: Fix icon filenames to lowercase ic_launcher
         run: |
