@@ -13,6 +13,14 @@ jobs:
         run: |
           unzip -q Ysweet.zip
           chmod -R u+w .
+      - name: Fix icon filenames to lowercase ic_launcher
+        run: |
+          find . -path "*/res/mipmap-*/*" -name "*YSWEET*" | while read f; do
+            dir=$(dirname "$f")
+            base=$(basename "$f")
+            newbase=$(echo "$base" | sed 's/YSWEET/ic_launcher/g')
+            mv -f "$f" "$dir/$newbase"
+          done
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
