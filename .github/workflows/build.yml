@@ -24,11 +24,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Install npm dependencies
+      - name: Install dependencies, build web app, and sync Android
         run: |
           PKG=$(find . -maxdepth 3 -name "package.json" | head -n 1)
           cd "$(dirname "$PKG")"
           npm install --legacy-peer-deps
+          npm run build
+          npx cap sync android
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
