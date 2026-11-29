@@ -11,6 +11,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip Ysweet.zip
         run: unzip -q Ysweet.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install npm dependencies
+        run: |
+          PKG=$(find . -maxdepth 3 -name "package.json" | head -n 1)
+          cd "$(dirname "$PKG")"
+          npm install --legacy-peer-deps
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
