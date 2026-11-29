@@ -9,8 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip Ysweet.zip
-        run: unzip -q Ysweet.zip
+      - name: Unzip Ysweet.zip and fix permissions
+        run: |
+          unzip -q Ysweet.zip
+          chmod -R u+w .
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
